@@ -22,6 +22,8 @@ while true; do
   if [ $dnsbad -ge 5 ]; then echo "DNS_DOWN_5MIN $(date +%H:%M)"; exit 7; fi
   cur=$("$B" room messages "$R" 2>/dev/null | grep -E "^[0-9]{4}-" | sort | tail -1 | cut -c1-30)
   if [ "$cur" = "$last" ]; then quiet=$((quiet+1)); else quiet=0; last="$cur"; fi
+  # A seat whose session log is still being written (working, or waiting out a usage limit) is not stalled.
+  [ -n "$(find "$CL" -name "*.jsonl" -mmin -3 2>/dev/null | head -1)" ] && quiet=0
   if [ $quiet -ge 20 ]; then echo "QUIET_20MIN $(date +%H:%M) last=$cur"; exit 3; fi
   for i in $(seq 1 12); do sleep 5; done
 done

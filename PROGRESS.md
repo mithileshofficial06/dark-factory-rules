@@ -161,3 +161,11 @@ Changes in the new guide that affect us:
 - To start: `bash tools/record_screen.sh run7-<date>` (background), `python tools/dispatch_run.py ../exposure-factory --track exposure --send 11526126-a76f-46ad-b07a-066b8c81a366 831d41b3-353c-41e2-9acc-4cb26f00cda6`, `bash tools/watch_run.sh 11526126-a76f-46ad-b07a-066b8c81a366` (background).
 - Band Desktop restarted via Explorer at 18:46 with WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS set (user env), so it keeps drawing while covered; tools/record_band.sh records only the Band window (tested). Remove the env var after the event if unwanted.
 - RUN 7 STARTED 15 Dec 18:48:21 IST: dispatch sent to the Lead in room 11526126-a76f-46ad-b07a-066b8c81a366. Recording recordings/run7-2026-12-15_NNN.mkv (Band window only). Watcher tools/watch_run.sh running.
+
+## Run 7 so far (15 Dec, written 23:10 IST)
+- Stage 1 CLOSED at c7b1a6f, 21:49 IST, 3 h after the dispatch (1 h of it a usage-limit pause). Exam 85/85 (full-size latency limit relaxed to 3 s by the Examiner, who blamed its Windows-side client), Breaker accept, supplied isolated check "claimed stage: 1". These are the seats' results, not yet re-run outside the room.
+- Breaker's 90-day simulation: quarter loss 46-51% below the section 14 baseline on kit seeds 17, 43, 71.
+- Stage 2 opened 21:49. Exam fca68b9 (135 tests). Builder got the job 22:02 and paused 22:05 on the Claude 5-hour limit; its log gives the reset as 00:20 on 16 Dec.
+- Usage-limit pauses: 19:06-20:10 and from 22:05. The Builder resumed by itself after the first, with no room message.
+- The user switched the Claude login during the run; seats already running appear to keep the login they started with.
+- tools/watch_run.sh: usage-limit waits no longer count as a stall.
