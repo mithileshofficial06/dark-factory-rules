@@ -1,0 +1,9 @@
+.venv/
+reference/
+practice/
+recordings/
+__pycache__/
+*.exe
+*.log
+.env*
+ubuntu/

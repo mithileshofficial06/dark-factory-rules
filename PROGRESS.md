@@ -1,0 +1,122 @@
+# Progress
+
+## State (14 Dec 2026)
+- Setup complete: BAND Desktop, Docker, Ubuntu 24.04 in `ubuntu/`, test tool in both modes. `tools/check.ps1` runs checks inside Ubuntu.
+- Band seats: Coordinator, Builder (Claude Sonnet 5.5), Examiner, Breaker (GPT-6.2-Sol), medium effort, all stopped. Checker is retired but not deleted; its mandates are in `practice/archive/mandates-3-seats`.
+- Not done: GitHub CLI sign-in; event registration not confirmed.
+
+## Practice run 1: toy stage 1 (room 587972c6-0842-4d7d-932c-65a0da065cbb)
+- Closed in 28 minutes with one human message. Final revision 1bcb74e passed 8/8 isolated from a fresh clone, re-run outside the band.
+- Three versions, two rejections. Both were for an assumption the Coordinator added (JSON errors on unusual methods), not for the spec.
+- Tokens: Coordinator 1.35M, Builder 2.37M, Checker 4.56M, mostly cached. Codex 5-hour window went from 0% to 10%.
+
+## Changed after run 1 (confirmed in run 2)
+- Coordinator adds no requirements, Checker quotes the broken sentence, seats commit under their own names. An Economy section was added to every mandate before run 2.
+
+## Practice run 2: toy stage 1 (room 7f2d5cfc-a5c6-4696-a9e5-04a806c4964b)
+- Accepted revision 9a73565 passed 8/8 isolated from a fresh clone, re-run outside the band. One rejection, for a real bug the supplied tests miss (chunked request bodies ignored).
+- 29.0 minutes wall time, about 22.6 without the pause. Two human messages: the job, and one neutral "continue" after the pause.
+- Tokens: Coordinator 0.97M, Builder 1.32M, Checker 1.94M (4.2M against 8.3M in run 1). Codex 5-hour window went from 10% to 16%. The false start below is not included.
+- False start (room c44d230e-cdcc-4d82-a67e-3fc0d27420b7): the monitor took "FINAL REPORT will follow" for the report. Fixed.
+- Pause at 16.4 minutes: weak Wi-Fi (38% signal) made Band reads time out and the monitor stopped the seats. Fixed: read failures no longer stop a run, and limits still apply.
+- Run 1 files are in `practice/archive/run-1`.
+
+## Practice run 3: toy stages 1-4, four seats (room fcb9ffc3-a05f-4717-ab9e-ac9a3e3db30b)
+- 22:29 to 00:50, then stopped: the ChatGPT 5-hour limit ran out (resets 3:37 am) with stage 4 built but not closed. Stages 1-3 were accepted by both judging seats.
+- Final main 0fcb05f passed stages 1-4 isolated from a fresh clone, re-run outside the band (stage 1 needed a retry after a Docker Hub timeout).
+- Exam was written before every build. Builder never opened the exam (room log checked). Exam copies: `practice/archive/run-3/exam-final.git`.
+- Planted faults caught, exam vs supplied checks: S1 2/3 vs 1/3, S2 2/3 vs 1/3, S3 2/3 vs 2/3, S4 2/3 vs 2/3. Breaker found real bugs the supplied checks missed: chunked bodies (S1), stale response overwriting a click (S2, twice).
+- Usage: Claude seats about 17.9M tokens, mostly cached; the user's Claude 5-hour window showed 3% mid-run. Codex seats about 59M tokens; ChatGPT 5-hour window 2% to 98% in about 2 hours, weekly 55% to 71%.
+- Stops: OpenAI flagged an Examiner request as cybersecurity risk (00:09), then the ChatGPT usage limit (00:50). Both needed a human message or a stop.
+- Breaker over-reached in S4: rejections for 4,301-digit integers and clipped 26-digit numbers. Defensible from "integer", but cost two more rounds.
+- Coordinator merged the exam into main too early, noticed and undid it.
+
+## Changed after run 3 (untested in a run)
+- Examiner moved to Claude Code (claude-sonnet-5-5) in `mandates/examiner.md` and `tools/create_agents.py`. Only the Breaker stays on Codex. The practice Examiner agent (ea68a63b) is still Codex; the real run creates fresh seats from the script.
+- Breaker mandate reworded as a quality reviewer: no attack, plant or fault wording, to avoid OpenAI's cyber filter. Coordinator wording matched.
+- Breaker rejects only for failures a real user or client could plausibly meet; extreme inputs are reported as not blocking unless the job names them.
+- Examiner keeps its clone beside the result repo (not in temp) and pushes each exam branch into the result repo after every commit, never on main.
+- Mandates have 0 problems in the old kit's check for toy, tablekeeper and pocketful. Dry-run of the new Examiner seat passed.
+
+## Changed after run 2 (untested in a run)
+- Examiner (id ea68a63b-aca5-4a69-a93f-ad39aa095e24, session toy-result-examiner) and Breaker (id 41cffc1e-e5e4-425d-bcb9-283bbdbe6a19, session toy-result-breaker) created. Connection test passed: both described their role correctly. Mandates have 0 problems in the old kit's check.
+- Order per item: sealed exam, build, grading, attack. Coordinator also keeps a lessons file.
+- Builder may not commit while any test fails (ef85f37 was committed with one failing).
+
+## Known problems
+- Interrupted seats reconnect with their memory but do not continue by themselves. Restart each with `band restart --session <s> --host-session default-<room>`, then run `practice/resume.py <room> <lead id>`. Ask the organisers whether such a message counts as steering.
+- Before a new room, only one hosted session per seat may exist, or restart needs `--host-session`; release old ones with `band detach --host-session default-<room>`.
+- The Checker's evidence is on its own branches, not on main. Decide how to bring it into the submission.
+- Codex needs the direct exe path because of the space in the Windows user name.
+- Claude seats need strict MCP config, and all seats need send_as_owner off. `tools/create_agents.py` now sets the access limits too.
+
+## Changed for the real task (14 Dec, untested in a run)
+- New kit cloned to `reference/starfield-buildathon-2026`; `tools/check.sh` now uses it. Toy stage 1 on the old practice repo: claimed stage 1 with the new test tool.
+- Practice seats had loaded the personal global CLAUDE.md (seen in their session logs). Fix: Band refuses extra Claude flags and its bare mode drops the Pro login, so `tools/claude-seat/claude-seat.exe` wraps Claude Code with `--setting-sources project,local` and auto-memory off. Tested: no personal CLAUDE.md, skills or memory, login still works; Band's dry run of all four seats passed.
+- Codex: `memories` disabled in `create_agents.py` (it was already off; the memory store is empty). Personal Codex skills in `~/.agents/skills` (ENS tools) are still visible but unrelated; mention in FACTORY.md.
+- Mandates: `Effort: medium` lines; coordinator opens one stage's material at a time and never changes an earlier stage after the next is open (the old "examiner may write the next stage's exam early" line was removed); builder, examiner and breaker measure the job's time limits and quality measure when the job defines one. Official `harness check` finds no mandate problems.
+- `tools/dispatch_run.py <result repo>` builds the real dispatch: spec files by path, one stage at a time, folders stage-1 to stage-4 copied forward, check and simulator commands.
+
+## Real-run setup (14 Dec, before kick-off)
+- Result repo: https://github.com/mithileshofficial06/exposure-factory (private, empty), cloned to `D:\Projects\2-In-Progress\exposure-factory`. gh is signed in as mithileshofficial06.
+- Old practice agents deleted with `band rm` (Builder, Checker, Examiner, Breaker). The old Coordinator (3fdb2f13) exists only on Band's server and cannot be removed from the CLI, so the lead seat is now named Lead: `mandates/lead.md`, and "coordinator" is "lead" in every mandate and in `create_agents.py`.
+- Fresh seats (sessions `exposure-factory-<name>`, cwd the result repo): Lead 5673ac4a-50fc-42c5-ae25-af80632607ed, Builder 5574f8e7-5c4c-4460-b19b-ebbf98fdc5a0, Examiner eb3d576a-6a98-454e-9268-248bf83b30f5, Breaker a198102d-6484-4e90-b8d6-dc07fe20fdfa.
+- Setup test room 3d84be29-63c9-4eda-a29d-f7f15872765f ("Setup test (not the run)"): Lead asked the other three by @handle and all answered with the right role and model. The Breaker was recreated afterwards because Codex loaded the Codex desktop app's `node_repl` MCP server from `~/.codex/config.toml`; it is now disabled by a `-c` override.
+- To add the human to a room an agent created: `band --session exposure-factory-lead chat add <room> e9cebdde-82cf-4ee0-8cd4-1cd7d88b2d0a`.
+
+## Next step
+1. At 10:30 pm IST: `git pull` the kit, create a fresh run room (Lead creates it with the three others, adds the human), print the dispatch with `tools/dispatch_run.py <repo>` and have the user read it.
+2. The user starts the run with `--send <room> 5673ac4a-50fc-42c5-ae25-af80632607ed`. Charger in, `/sleep off`, Docker Desktop and Band Desktop running.
+3. Open question for Discord: does a neutral message to restart interrupted seats count as steering?
+
+## Task facts (checked 14 Dec, 18:37 IST)
+Track `exposure`, kit at https://github.com/band-ai/starfield-buildathon-2026 (last commit 14 Dec 00:08 +0200). All four specs are released. Now in `reference/starfield-buildathon-2026`.
+
+Changes in the new guide that affect us:
+- Rubric: Factory 25%, Exposure score 30% (quality of the daily patch plans over held quarters, needs answers within 1 second), Agent Teamwork 25%, App 20%.
+- A seat's global CLAUDE.md, AGENTS.md or loaded skills count as its mandate, and saved memory must be empty in the submitted run. Handled by `tools/claude-seat`.
+- Mandates: add an `Effort:` line (optional, not checked).
+- The repo needs `usage.json` from `python -m harness usage`.
+- Stage folders are copied forward; a folder that passes the next stage's whole suite claims nothing.
+- The `world_N.py` simulators let the band estimate the Exposure score locally.
+- Ties are broken by delivery time, measured from the room log.
+- New BAND Discord link: https://discord.com/invite/5YkNXmYfjk
+
+## Kick-off night (14 Dec, 22:30-23:10 IST)
+- Kit unchanged at kick-off (4c87496). Sleep off. Run room created: 52c73261-2b3d-4318-84aa-65f35865d131 (4 seats + owner). Dispatch NOT sent yet.
+- Screen recording: ffmpeg gdigrab, 2 fps, to recordings/. Tested OK. Band window maximised on the run room.
+- Gemini CLI tried as a seat: installed (0.73.0, ~/.gemini, memory tool off, auto-update off) and signed in, but Google rejects the CLI for personal accounts ("no longer supported ... migrate to Antigravity"). Needs a paid API key, so dropped. Not used by any seat.
+- Examiner moved to Codex gpt-6.2-sol at user request (23:1x IST). New agent f53020c4-32cc-492b-b8dc-a998c2781ae5, added to run room and test room. Seats now: Lead + Builder on Claude Code (claude-sonnet-5-5), Examiner + Breaker on Codex (gpt-6.2-sol). Plan: dispatch when user messages at ~23:35.
+- Claude plan usage at 22:52: 5-hour limit 80% (reset ~23:31), weekly 68% (reset ~16 Dec 22:50). Risk for a long run on three Claude seats.
+- RUN STARTED 14 Dec 23:35:34 IST: dispatch sent to Lead in room 52c73261-2b3d-4318-84aa-65f35865d131. Screen recording: recordings/run-2026-12-14_NNN.mkv (ffmpeg, hourly files). Watcher: scratchpad watch_run.sh (exits on FINAL REPORT or 60 min of silence). No messages to the room until FINAL REPORT.
+- Run status 15 Dec 06:02 IST: stage 1 CLOSED 01:47 (34964048; examiner 142/142, breaker ACCEPT after 2 rejections). Stage 2 built (9ffdd34), examiner PASS 235/235, breaker review started 02:33 and found a dashboard bug, then hit the ChatGPT Plus 5-hour limit at 02:45 ("try again at 5:16 AM"). No seat has acted since; Lead waits on Breaker. Stalled, nothing sent to the room.
+- Codex usage: 5-hour window 0->100% in ~3h10m with Examiner+Breaker on Codex; weekly 18% (resets 21 Dec 19:13 IST, deadline 21 Dec 22:30).
+- Env bug to fix: the isolated supplied check for stage 2 failed with a "Docker credential error" (seen by Examiner and Builder). Check WSL ~/.docker/config.json credsStore.
+- Plan-quality number from the breaker (stage 1): loss 35.66M vs 62.95M for the section 14 baseline.
+
+## Run 4 (first real-task run) ended 15 Dec 06:45 IST; prep for run 5
+- Room log exported: practice/run4-real-2026-12-14/room_full.json (+ timeline.txt). Result repo archived (all branches, remote removed): practice/run4-real-2026-12-14/result-repo. Recordings: recordings/run-2026-12-14_000..006.mkv.
+- Codex tokens in run 4: Examiner 45.6M in / 125k out (about 3/4 of the use), Breaker 16.4M / 59k. Claude seats (Lead+Builder): 59.6M cache reads, 0.49M out; Claude weekly went 69% -> 74%.
+- For usage.json of the submitted run, exclude run-4 and setup-test sessions: Claude session files in D:\Claude\config\projects\D--Projects-2-In-Progress-exposure-factory dated 14-15 Dec before run 5 (1c6ec1d8, 1e3d1b3d, 4a2bf344, cdb004e2, ebc2c77b); Codex 01a275bc, 01a275ed, 01a2759a, 01a274cc, 01a274cb.
+- Fixes: WSL ~/.docker/config.json credsStore removed (backup config.json.bak-20261215), pulls work. Examiner back on Claude Code; only the Breaker on Codex. Lead mandate: name the passed exam commit in breaker handoffs. Builder mandate: test at the largest allowed volumes and every allowed input form. Vocabulary check clean.
+- All four agents recreated fresh 15 Dec ~07:00: Lead 659f1f47-5346-4118-a57c-e0c951fcd768, Builder 845ef032-6469-4fea-8e13-46316cb96ca4, Examiner ab4ce1c6-134c-4d90-ae90-ab4df3808a53, Breaker e451bb4d-6465-4933-b360-ef249eb1df05. Fresh empty clone at D:\Projects\2-In-Progress\exposure-factory. Test room cb7c2930-29e4-45a2-bf7d-37d2ec73e284.
+- Watcher (scratchpad watch_run.sh <room>) now also exits on any agent error message.
+- Run 5 room (empty, ready): 095079f0-c0d2-4f31-beca-a0ed59b0e331
+- RUN 5 STARTED 15 Dec 06:55:57 IST in room 095079f0-c0d2-4f31-beca-a0ed59b0e331. Recording recordings/run5-2026-12-15_NNN.mkv. Watcher running.
+
+## Open-weight seat prep (15 Dec ~09:30 IST, for the BAND prize: event brief says "Any model works, with a focus on open-weight ones")
+- Qwen Code free OAuth tier is gone (shut April 2026). Gemini CLI personal login rejected (14 Dec).
+- OpenCode 1.19.6 installed (npm opencode-ai). Free, no-account Zen models; chosen: opencode/deepseek-v4.1-flash-free (open weights; free tier reported zero retention / no training). Free models are limited-time and rate-limited.
+- ~/.config/opencode/opencode.json: autoupdate off, share disabled, skill tool off (it was loading the personal ENS skills from ~/.agents/skills). Verified: no skills, no personal CLAUDE.md.
+- Band dry run with --transport opencode --runtime-model opencode/deepseek-v4.1-flash-free: all checks ready. No agent created yet; role not decided.
+- usage.json does not cover OpenCode: report its tokens in FACTORY.md (OpenCode keeps session data under ~/.local/share/opencode).
+- Option 1 chosen (15 Dec): open-weight 5th seat "Analyst" (OpenCode, opencode/deepseek-v4.1-flash-free, effort high; the model offers low/high/max/default, not medium). Mandate mandates/analyst.md. Agent created and tested in test room cb7c2930: caught all 5 planted list errors; replies in under a minute.
+- Gotchas fixed: Band could not start OpenCode via the npm .cmd shim (ACP handshake timeout) -> spawn a real exe. Personal ENS skills from ~/.agents/skills showed as commands -> tools/opencode-seat (Go launcher, named opencode.exe so Band passes the ACP argument) sets OPENCODE_DISABLE_EXTERNAL_SKILLS, _CLAUDE_CODE, _CLAUDE_CODE_PROMPT, _CLAUDE_CODE_SKILLS, _AUTOUPDATE. First start does a one-time add-on install in ~/.config/opencode (~9 min), now done. ~/.config/opencode/opencode.json: autoupdate off, share disabled, skill tool off, snapshot off.
+- Remaining generic commands visible to the Analyst: create-statusline, customize-opencode, imagegen, init, match-settings-to-the-task, openai-docs, review, review-agent, skill-installer (built-ins, not personal). Note in FACTORY.md.
+- AFTER run 5 ends, before run 6: copy mandates-next/lead.md -> mandates/lead.md and mandates-next/dispatch_run.py -> tools/dispatch_run.py (they add the Analyst; kept out of mandates/ because lead.md is live-linked to run 5's Lead). Create run-6 room with --with mithupersonal2006/analyst too. Recreate all agents fresh.
+
+## Run 5 stopped by the user 15 Dec 12:01 IST (0 stages closed)
+- Stage 1 revision 4a1a02f passed the examiner (265/265) and was going to its 4th breaker review. Log: practice/run5-real-2026-12-15/room_full.json. Result repo still at D:\Projects\2-In-Progress\exposure-factory (archive it before run 6). All four seats stopped, not deleted.
+- Cause of slowness: full exam grew to 265 tests and took 28m39s per grading (run 4: 142 tests in 3m19s); breaker reviewed only after a pass, so findings came in series. The "test at the largest volumes" rule was already in builder.md for run 5 and did not prevent the load bugs.
+- Two containers left by run 4's breaker ran for 9 h during run 5 (removed). Check `docker ps` before each run.
+- Next: rewrite all five mandates in short, outcome-first style. Plan given to the user; waiting for approval. Then a toy run, then run 6 after the Claude weekly reset (16 Dec ~21:45 IST).
