@@ -7,6 +7,8 @@
 //	--setting-sources project,local   skip user-level settings, CLAUDE.md, skills and plugins
 //	--settings <seat-settings.json>   turn auto-memory off
 //
+// It also turns on unattended retry mode (see main).
+//
 // The login is not a setting, so the seat still uses the owner's Claude subscription.
 // Claude Code runs inside a job object, so it stops when Band stops this program.
 package main
@@ -74,6 +76,19 @@ func main() {
 	}
 	args := append([]string{"--setting-sources", "project,local",
 		"--settings", filepath.Join(dir, "seat-settings.json")}, os.Args[1:]...)
+
+	// Unattended retry mode: keep retrying through network outages, and wait out a usage
+	// limit (up to 36 hours) instead of ending the turn, so no human message is needed.
+	for k, v := range map[string]string{
+		"CLAUDE_CODE_RETRY_WATCHDOG":                         "1",
+		"CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS": "129600000",
+		"CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS":  "600000",
+		"CLAUDE_ENABLE_STREAM_WATCHDOG":                      "1",
+	} {
+		if os.Getenv(k) == "" {
+			os.Setenv(k, v)
+		}
+	}
 
 	killWithParent() // children inherit the job
 	cmd := exec.Command(claude, args...)

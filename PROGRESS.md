@@ -148,3 +148,14 @@ Changes in the new guide that affect us:
 - Not nudged (a human message would count as steering). Recording stopped 17:57; files recordings/run6-2026-12-15_000..002.mkv (002 ends abruptly but plays).
 - Archived in practice/run6-real-2026-12-15: room_full.json, builder-session.jsonl, result-repo (clone of the commits), stage-1-uncommitted (the Builder's staged files). Seats still exist (sessions exposure-factory-*).
 - Next (waiting for the user's go): make Claude seats retry through longer outages and make the watcher alert on a failed turn quickly; then a clean run 6 after the Claude weekly reset (16 Dec ~21:45 IST): archive and re-clone exposure-factory, recreate seats, new room. Exclude this run's sessions from usage.json.
+
+## Fixes after run 6 and setup for run 7 (15 Dec, 18:00-18:30 IST)
+- Root cause of the stall: DNS. The Wi-Fi DNS server (10.178.229.91) failed on and off from 15:46: the Analyst lost its turn at 15:46-15:48 (ENOTFOUND opencode.ai, 5 retries in about 1 minute), the Builder at 16:20 (ENOTFOUND api.anthropic.com, 10 retries).
+- Wi-Fi DNS set to 1.1.1.1 and 8.8.8.8 (adapter index 7, with the user's approval). Undo after the event: `Set-DnsClientServerAddress -InterfaceIndex 7 -ResetServerAddresses` (admin).
+- tools/claude-seat now sets CLAUDE_CODE_RETRY_WATCHDOG=1 (unattended retry mode), a 36 h usage-limit wait, a 10 min recheck, and CLAUDE_ENABLE_STREAM_WATCHDOG=1. Tested with a dead proxy: max_retries 300 instead of 10. A Claude seat now waits out an outage or a usage limit and carries on, without a message.
+- OpenCode's retry limit is fixed in its code (no setting); Codex keeps its defaults. Both rely on the DNS fix.
+- tools/watch_run.sh: also exits when a Claude seat turn fails (5), the Analyst turn fails (6), DNS is down 5 minutes (7); quiet limit 20 minutes.
+- Recording: window-only capture of Band was tried (ffmpeg gfxcapture and gdigrab title) and does not work, because Band stops redrawing while covered. tools/record_screen.sh records the whole screen as before.
+- Claude login for the seats: Pro plan, switched account (user says limits are fine).
+- Run 7 ready, NOT started: fresh empty clone of exposure-factory; run 6 working folder and exam clone archived in practice/run6-real-2026-12-15 and removed; five fresh seats (sessions exposure-factory-*); room 11526126-a76f-46ad-b07a-066b8c81a366 with the user. Lead 831d41b3-353c-41e2-9acc-4cb26f00cda6, Builder d141ac6b-81c4-4d46-ad5a-712cec585e0f, Examiner 484a1ba8-f063-432d-92ca-5c3d8f2a10ca, Breaker 5cd26fd8-378e-483a-8396-ae73331e6b82, Analyst 62b8e13e-5871-4408-b88a-220ad5cc54b8.
+- To start: `bash tools/record_screen.sh run7-<date>` (background), `python tools/dispatch_run.py ../exposure-factory --track exposure --send 11526126-a76f-46ad-b07a-066b8c81a366 831d41b3-353c-41e2-9acc-4cb26f00cda6`, `bash tools/watch_run.sh 11526126-a76f-46ad-b07a-066b8c81a366` (background).
