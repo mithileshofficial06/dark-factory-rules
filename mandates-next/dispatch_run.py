@@ -30,7 +30,7 @@ Use -Mode isolated for the final check of a stage; it has no internet, 2 vCPU an
 Run one check at a time; parallel checks overload this machine and time out.
 The stage-N quality simulator is {tests}\world_N.py, with {tests}\held.py; read it only when stage N starts. For your own tests and simulations: {python} (pytest, httpx, Playwright with Chromium).
 
-Save wall-clock time: run independent work in parallel, such as reviewing while checks run, and do not repeat work another seat has already verified.
+Aim to close each stage within about two hours. Save wall-clock time: run independent work in parallel, such as reviewing while checks run, and do not repeat work another seat has already verified.
 Limits: work only inside the result repository and temporary folders. Do not edit the supplied checks, the kit, the tools folder or the mandates. Do not push, publish or contact anyone. Stop after stage 4.
 Nobody will answer questions during this run. When everything is finished or blocked, post one last message to this room that begins with FINAL REPORT."""
 

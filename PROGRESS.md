@@ -120,3 +120,9 @@ Changes in the new guide that affect us:
 - Cause of slowness: full exam grew to 265 tests and took 28m39s per grading (run 4: 142 tests in 3m19s); breaker reviewed only after a pass, so findings came in series. The "test at the largest volumes" rule was already in builder.md for run 5 and did not prevent the load bugs.
 - Two containers left by run 4's breaker ran for 9 h during run 5 (removed). Check `docker ps` before each run.
 - Next: rewrite all five mandates in short, outcome-first style. Plan given to the user; waiting for approval. Then a toy run, then run 6 after the Claude weekly reset (16 Dec ~21:45 IST).
+
+## New short mandates drafted (15 Dec, waiting for the user's review)
+- mandates-next/*.md: all five rewritten outcome-first, about 2,100 words in total (was 3,400). Both reviewers get a revision together; one combined bug list; exam budget about 5 minutes; affected tests first after a repair; severity bar after 2 repair rounds and hard stop after 4; 30-minute quality improvement pass; measured numbers required in the builder's handover.
+- Design rules from the user: no purple, no rounded corners, no emoji, no stock fonts, no generic AI look; compare at least two options for every open choice.
+- Next: user reads them, copy mandates-next over mandates, toy run, run 6 after the Claude weekly reset (16 Dec ~21:45 IST).
+- This folder is now a local git repo (no remote). ubuntu/, reference/, practice/, recordings/ are ignored.
