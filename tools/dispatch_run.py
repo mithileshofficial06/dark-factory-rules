@@ -17,7 +17,7 @@ python = ROOT / ".venv" / "Scripts" / "python.exe"
 assert (spec / "stage-1.md").exists(), spec
 assert (repo / ".git").exists(), f"{repo} is not a git repository"
 
-MSG = rf"""You are the lead seat. Build all four stages of this job with the Builder, the Examiner and the Breaker. Add any of them who is not yet in this room before the first handoff.
+MSG = rf"""You are the lead seat. Build all four stages of this job with the Builder, the Examiner, the Breaker and the Analyst. Add any of them who is not yet in this room before the first handoff.
 
 Result repository (absolute path, shared by every seat): {repo}
 Track: {track}
@@ -30,7 +30,7 @@ Use -Mode isolated for the final check of a stage; it has no internet, 2 vCPU an
 Run one check at a time; parallel checks overload this machine and time out.
 The stage-N quality simulator is {tests}\world_N.py, with {tests}\held.py; read it only when stage N starts. For your own tests and simulations: {python} (pytest, httpx, Playwright with Chromium).
 
-Save wall-clock time: run independent work in parallel, such as reviewing while checks run, and do not repeat work another seat has already verified.
+Aim to close each stage within about two hours. Save wall-clock time: run independent work in parallel, such as reviewing while checks run, and do not repeat work another seat has already verified.
 Limits: work only inside the result repository and temporary folders. Do not edit the supplied checks, the kit, the tools folder or the mandates. Do not push, publish or contact anyone. Stop after stage 4.
 Nobody will answer questions during this run. When everything is finished or blocked, post one last message to this room that begins with FINAL REPORT."""
 
