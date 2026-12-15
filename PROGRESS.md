@@ -136,5 +136,5 @@ Changes in the new guide that affect us:
 - Stage times: 41, 35, 33 and 34 min. Exams 37, 70, 79 and 112 tests. No agent errors. Stages 1 and 3 accepted by the breaker; stages 2 and 4 closed over its rejection with known issues (reset-timing display case; huge or over-precise `by` values).
 - Re-checked independently from a clean clone of 9c23ddb: supplied isolated check run for stages 1 to 4 (practice/checks/toy-s4-isolated-20261215-144123-994).
 - Weak spots: the builder waits 7 to 19 min for the exam each stage; the breaker's heavy checks wait for the examiner; the page uses Courier, a stock font that is not packaged, and neither the breaker nor the lead sent it back.
-- Rule fixes proposed to the user, NOT applied yet: (1) builder starts once the analyst has checked the list, without waiting for the exam; (2) breaker does its light checks while the exam runs; (3) broken design rules are sent back in the first repair list.
-- Next: user approves the fixes; run 6 after the Claude weekly reset (16 Dec ~21:45 IST), on the user's word.
+- Rule fixes approved by the user and applied to mandates/ on 15 Dec (not yet tried in a run): (1) builder starts once the analyst has checked the list, without waiting for the exam; (2) breaker does its light checks while the exam runs; (3) broken design rules are sent back in the first repair list.
+- Next: run 6 after the Claude weekly reset (16 Dec ~21:45 IST), on the user's word.

@@ -19,13 +19,13 @@ The first idea that comes to mind is usually the one everybody has. Where the jo
 ## Screens
 - Before writing any markup, note in three lines who uses the screen, what they must see first, and the one idea behind the design. Take that idea from the subject's own world, such as its instruments, documents or signs, not from other web apps.
 - Never use purple or violet, gradients, glow, glass effects, rounded corners, emoji, decorative icons, rows of identical cards or oversized headings.
-- Choose a typeface with character that suits the subject, and package it with the product. Do not fall back on the usual defaults.
+- Choose a typeface with character that suits the subject, and package it with the product. Do not fall back on the usual defaults or on fonts that come with the operating system, such as Courier, Arial or Georgia.
 - Colour carries meaning and is never the only signal. Numbers line up. Text is plain and specific.
 - It works on a phone, on a desktop and by keyboard, and its loading, empty and error states are designed too.
 - Look at it in a real browser at both widths before you hand it over.
 
 ## Handing over
-Send the lead the committed revision, the commands you ran with their results, your measured numbers (slowest response at full load, quality against the baseline), and anything you doubt. A handover without numbers is not finished.
+Send the lead the committed revision, the commands you ran with their results, your measured numbers (slowest response at full load, quality against the baseline), the typeface and its packaged file if there is a screen, and anything you doubt. A handover without numbers is not finished.
 
 ## Repairs
 Reproduce each finding, add a test that fails because of it, fix the cause, and look for the same mistake elsewhere. Fix the whole list in one revision. If a finding is wrong, answer with the sentence of the job.

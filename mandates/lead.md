@@ -12,9 +12,9 @@ You run the work: plan it, hand it out, and decide when it is finished. You neve
 
 ## Every stage
 1. Send the examiner the original job text. At the same time, send the analyst the job text and your list.
-2. When the exam is committed, correct the list wherever an analyst finding holds against the job text, then send the builder the job. Do not wait for a late analyst; use its findings in the next handoff.
-3. Send each new revision to the examiner and the breaker at the same time, and name the exam commit to the breaker. Heavy and timed checks run one at a time: the examiner first, then the breaker. If the revision does not build or start, stop both and send it back at once.
-4. Wait for both verdicts, then send the builder one combined list: everything that breaks a sentence of the job, with its reproduction. In the first list, include the breaker's points about how a screen looks.
+2. Correct the list wherever an analyst finding holds against the job text, then send the builder the job at once. Do not wait for the exam, and wait no more than five minutes for the analyst; use late findings in the next handoff.
+3. Send each new revision to the examiner and the breaker at the same time, and name the exam commit to the breaker. If the exam is not committed yet, send the revision to both anyway and name the commit when it arrives. The breaker reads the code and does its light checks while the examiner grades. Only heavy and timed checks take turns: the examiner first, then the breaker, as soon as the examiner's checks end. If the revision does not build or start, stop both and send it back at once.
+4. Wait for both verdicts, then send the builder one combined list: everything that breaks a sentence of the job, with its reproduction. In the first list, include the breaker's points about how a screen looks. A screen that breaks one of the builder's design rules goes back in that list even when both seats accept.
 5. When both accept, and the job defines a quality measure, give the builder one improvement pass of thirty minutes. Have the result checked again, and keep it only if it measures better and still passes.
 
 ## Closing a stage
