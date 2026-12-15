@@ -17,6 +17,10 @@ python = ROOT / ".venv" / "Scripts" / "python.exe"
 assert (spec / "stage-1.md").exists(), spec
 assert (repo / ".git").exists(), f"{repo} is not a git repository"
 
+# The practice track has no simulator, so the line is left out there.
+simulator = (rf"The stage-N quality simulator is {tests}\world_N.py, with {tests}\held.py; read it only when stage N starts. "
+             if (tests / "world_1.py").exists() else "")
+
 MSG = rf"""You are the lead seat. Build all four stages of this job with the Builder, the Examiner, the Breaker and the Analyst. Add any of them who is not yet in this room before the first handoff.
 
 Result repository (absolute path, shared by every seat): {repo}
@@ -28,7 +32,7 @@ Supplied checks (run from any folder on this Windows machine; Docker runs inside
 powershell -ExecutionPolicy Bypass -File {check} -Track {track} -Repo {repo} -Stage N -Mode host
 Use -Mode isolated for the final check of a stage; it has no internet, 2 vCPU and 3 GiB, the way judges run it. A stage-N folder is right when the last line reads "claimed stage: N". The suite after N is run as an overshoot check and is expected to fail. The supplied checks are only a small sample of what is graded: every graded check is written in the spec.
 Run one check at a time; parallel checks overload this machine and time out.
-The stage-N quality simulator is {tests}\world_N.py, with {tests}\held.py; read it only when stage N starts. For your own tests and simulations: {python} (pytest, httpx, Playwright with Chromium).
+{simulator}For your own tests and simulations: {python} (pytest, httpx, Playwright with Chromium).
 
 Aim to close each stage within about two hours. Save wall-clock time: run independent work in parallel, such as reviewing while checks run, and do not repeat work another seat has already verified.
 Limits: work only inside the result repository and temporary folders. Do not edit the supplied checks, the kit, the tools folder or the mandates. Do not push, publish or contact anyone. Stop after stage 4.

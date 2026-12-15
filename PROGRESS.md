@@ -126,3 +126,8 @@ Changes in the new guide that affect us:
 - Design rules from the user: no purple, no rounded corners, no emoji, no stock fonts, no generic AI look; compare at least two options for every open choice.
 - Next: user reads them, copy mandates-next over mandates, toy run, run 6 after the Claude weekly reset (16 Dec ~21:45 IST).
 - This folder is now a local git repo (no remote). ubuntu/, reference/, practice/, recordings/ are ignored.
+
+## New rules adopted and practice run started (15 Dec)
+- mandates/ holds the approved short rules; tools/dispatch_run.py includes the Analyst and leaves the simulator line out for tracks without one. Run 5 repo and both leftover exam clones archived in practice/run5-real-2026-12-15 (before run 6, check that no exposure-factory-exam* folder exists beside the repo).
+- Practice run 6p: toy stages 1-4, five fresh seats (sessions factory-practice-*), repo D:\Projects\2-In-Progress\factory-practice, room 975ca5c3-1ab2-4159-a136-8f183eee1ebd, started 12:17 IST. Kept outside dark-factory/ so the Claude seats do not load this folder's CLAUDE.md.
+- exposure-factory must be cloned fresh from GitHub before run 6; the local folder was archived.
