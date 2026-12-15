@@ -138,3 +138,13 @@ Changes in the new guide that affect us:
 - Weak spots: the builder waits 7 to 19 min for the exam each stage; the breaker's heavy checks wait for the examiner; the page uses Courier, a stock font that is not packaged, and neither the breaker nor the lead sent it back.
 - Rule fixes approved by the user and applied to mandates/ on 15 Dec (not yet tried in a run): (1) builder starts once the analyst has checked the list, without waiting for the exam; (2) breaker does its light checks while the exam runs; (3) broken design rules are sent back in the first repair list.
 - Next: run 6 after the Claude weekly reset (16 Dec ~21:45 IST), on the user's word.
+
+## RUN 6 STARTED 15 Dec 15:44:13 IST (real task, new rules, user chose to start before the Claude weekly reset)
+- Room 6606ea1c-ded6-4902-b229-1c7de6a7e162 (5 seats + owner). Repo D:\Projects\2-In-Progress\exposure-factory, fresh clone of the empty private GitHub repo.
+- Seats: Lead a3d83551-3f62-44fa-bd9d-7652da208439, Builder e371af1e-7e77-4a26-af42-eed9c5da91e2, Examiner 4bc9cecc-1390-43fe-ac1b-233e825c9dbd, Breaker 50c0afb2-2e06-4313-9efe-efc3310d3c0d, Analyst b1795815-4729-4eb8-bb70-60171c7a605f.
+- Recording recordings/run6-2026-12-15_NNN.mkv. Watcher running. Risk: Claude weekly limit (was 79% at 09:10) may run out mid-run.
+- STALLED: Wi-Fi/DNS dropped about 16:15 IST. The Builder's Claude Code turn hit 10 connection retries (ENOTFOUND api.anthropic.com) and ended at 16:20 with stage 1 code written and staged but not committed. Lead and Examiner were idle waiting, so nothing moved; the watcher exited on 45 quiet minutes. The Analyst read the job at 15:46, then sent nothing (its runtime restarted 16:29); the Lead went ahead after 5 minutes, as the rules say.
+- Good signs before the stall: exam committed 11 minutes after the dispatch (45 tests); the Builder's own simulator runs gave loss 34-39M (section 14 baseline about 63M) and slowest answer 0.06-0.11 s.
+- Not nudged (a human message would count as steering). Recording stopped 17:57; files recordings/run6-2026-12-15_000..002.mkv (002 ends abruptly but plays).
+- Archived in practice/run6-real-2026-12-15: room_full.json, builder-session.jsonl, result-repo (clone of the commits), stage-1-uncommitted (the Builder's staged files). Seats still exist (sessions exposure-factory-*).
+- Next (waiting for the user's go): make Claude seats retry through longer outages and make the watcher alert on a failed turn quickly; then a clean run 6 after the Claude weekly reset (16 Dec ~21:45 IST): archive and re-clone exposure-factory, recreate seats, new room. Exclude this run's sessions from usage.json.
