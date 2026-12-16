@@ -169,3 +169,12 @@ Changes in the new guide that affect us:
 - Usage-limit pauses: 19:06-20:10 and from 22:05. The Builder resumed by itself after the first, with no room message.
 - The user switched the Claude login during the run; seats already running appear to keep the login they started with.
 - tools/watch_run.sh: usage-limit waits no longer count as a stall.
+
+## Run 7 overnight and stall (16 Dec, written 08:40 IST)
+- Laptop was put to sleep 23:13-02:22 (Windows log: Application API; timers were off). The Builder's limit countdown froze with it, so it resumed about 3 h late, by itself.
+- Stage 2 CLOSED at 31c85fb, 04:39 IST, after two Breaker rejections (both real dashboard bugs). Exam 139/139 (full-size latency limit 3 s), Breaker accept, isolated "claimed stage: 2". No improvement commit: nothing measurably better.
+- Stage 3 revision 533e4ff: Builder reports host and isolated "claimed stage: 3"; exam 8e1f3c3 passes 156/156. Breaker verdict missing.
+- STALLED 08:22 IST: OpenAI's cybersecurity filter ended the Breaker's turn during its stage 3 check. The Lead is idle waiting for that verdict.
+- 08:28: restarted only the Breaker (`band restart`, no room message). It resumed its thread and is ready, but the Examiner's queued message b13cddab was not redelivered after 7 minutes.
+- Not nudged. A neutral room message is the user's decision; disclose it and the restart in FACTORY.md if this run is submitted.
+- Fix for the next run: the Lead has no time limit for a silent reviewer, so one dead turn stops the run.
