@@ -178,3 +178,5 @@ Changes in the new guide that affect us:
 - 08:28: restarted only the Breaker (`band restart`, no room message). It resumed its thread and is ready, but the Examiner's queued message b13cddab was not redelivered after 7 minutes.
 - Not nudged. A neutral room message is the user's decision; disclose it and the restart in FACTORY.md if this run is submitted.
 - Fix for the next run: the Lead has no time limit for a silent reviewer, so one dead turn stops the run.
+- 09:25 IST: with the user's approval, sent the one neutral message in practice/resume.py to the Lead. The Breaker resumed its stage 3 check by 09:26. This is human input after the dispatch: disclose it in FACTORY.md if run 7 is submitted.
+- The Breaker's runtime also came up again at 09:06 IST; I did not do that and do not know the cause.
