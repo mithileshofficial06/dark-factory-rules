@@ -183,3 +183,7 @@ Changes in the new guide that affect us:
 - RECORDING GAP: run 7 files 000-013 and the start of 014 (to 09:38 on 16 Dec) show Band's Home page, not the room. The room was opened full size at about 09:38 and records correctly from there. For the video, record a scroll through the earlier room history. Next run: open the room and check a recorded frame before dispatch.
 - Stage 3 at 533e4ff: Breaker rejected it on two spec failures, Examiner withdrew its pass and added tests (158), Builder on repair round 1 since 09:34.
 - 16 Dec, about 09:45: the user approved resending the same neutral message (practice/resume.py, text unchanged) without asking, for run 7 only, if the Breaker is blocked again. Log every send here with its time.
+
+### Run 7: second Breaker block (16 Dec)
+- 21:40 IST: the OpenAI cyber filter stopped the Breaker's turn while it was starting the stage 4 repair round 3 review (revision 2e2a9b7).
+- 21:41:43 IST: sent the same neutral practice/resume.py message to the Lead, under the user's standing approval ("yes, resend if needed"). This is the second human message in run 7; disclose it in FACTORY.md with the 09:25 one.
