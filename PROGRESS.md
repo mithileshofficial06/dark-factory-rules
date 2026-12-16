@@ -187,3 +187,10 @@ Changes in the new guide that affect us:
 ### Run 7: second Breaker block (16 Dec)
 - 21:40 IST: the OpenAI cyber filter stopped the Breaker's turn while it was starting the stage 4 repair round 3 review (revision 2e2a9b7).
 - 21:41:43 IST: sent the same neutral practice/resume.py message to the Lead, under the user's standing approval ("yes, resend if needed"). This is the second human message in run 7; disclose it in FACTORY.md with the 09:25 one.
+
+### Run 7: both limits hit (16-17 Dec)
+- After the 21:41 message the Breaker resumed. Repair rounds 3 and later fixed closed and reopened exposures in chained backups. Latest revision a255e00 (22:30 IST).
+- Examiner: PASS on a255e00, 189 tests. Breaker: migration routes, timing and transfer passed; restart check, plan quality and the verdict were still open.
+- 22:49 IST: the Breaker's turn ended on the ChatGPT usage limit (resets 01:32 IST).
+- From about 22:40 IST: Lead and Examiner paused on the Claude 5-hour limit (resets 02:20 IST). They continue by themselves.
+- No human message sent for this stop so far.
