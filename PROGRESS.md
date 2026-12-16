@@ -180,3 +180,5 @@ Changes in the new guide that affect us:
 - Fix for the next run: the Lead has no time limit for a silent reviewer, so one dead turn stops the run.
 - 09:25 IST: with the user's approval, sent the one neutral message in practice/resume.py to the Lead. The Breaker resumed its stage 3 check by 09:26. This is human input after the dispatch: disclose it in FACTORY.md if run 7 is submitted.
 - The Breaker's runtime also came up again at 09:06 IST; I did not do that and do not know the cause.
+- RECORDING GAP: run 7 files 000-013 and the start of 014 (to 09:38 on 16 Dec) show Band's Home page, not the room. The room was opened full size at about 09:38 and records correctly from there. For the video, record a scroll through the earlier room history. Next run: open the room and check a recorded frame before dispatch.
+- Stage 3 at 533e4ff: Breaker rejected it on two spec failures, Examiner withdrew its pass and added tests (158), Builder on repair round 1 since 09:34.
