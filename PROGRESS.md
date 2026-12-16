@@ -182,3 +182,4 @@ Changes in the new guide that affect us:
 - The Breaker's runtime also came up again at 09:06 IST; I did not do that and do not know the cause.
 - RECORDING GAP: run 7 files 000-013 and the start of 014 (to 09:38 on 16 Dec) show Band's Home page, not the room. The room was opened full size at about 09:38 and records correctly from there. For the video, record a scroll through the earlier room history. Next run: open the room and check a recorded frame before dispatch.
 - Stage 3 at 533e4ff: Breaker rejected it on two spec failures, Examiner withdrew its pass and added tests (158), Builder on repair round 1 since 09:34.
+- 16 Dec, about 09:45: the user approved resending the same neutral message (practice/resume.py, text unchanged) without asking, for run 7 only, if the Breaker is blocked again. Log every send here with its time.
