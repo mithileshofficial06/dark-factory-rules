@@ -240,3 +240,8 @@ Start procedure: bash tools/prerun_check.sh "D:\Projects\2-In-Progress\exposure-
 - Recording: recordings/run8-2026-12-17_*.mkv. Watcher: tools/watch_run.sh on room 10e61d0b.
 - Dispatch sent 18:39:15 (the only human message). Lead turn started.
 - Human actions log (disclose in FACTORY.md): Claude account switches, with times, go here.
+
+## Run 8 attempt 1 CANCELLED (17 Dec, 20:10 IST), at the user's request (busy with other work)
+- Seats stopped with `band stop --session exposure-factory-<seat>` (the Claude seats needed a second stop). Watcher and recorder stopped.
+- It had reached stage 1, repair round 1 (5 commits). Left as is in ../exposure-factory-run8 (the folder was locked, so it could not be renamed); recordings in recordings/run8-cancelled-1/; room 10e61d0b. Reuse NEITHER.
+- To restart: make a new empty repo (e.g. ../exposure-factory-run8b, git init -b main); `band runtime template set --spawn-cwd` it for all five seats; make a NEW room in the Band UI with the five seats; then follow the start procedure above with the new repo and room ids.
