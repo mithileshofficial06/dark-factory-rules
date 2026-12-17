@@ -195,3 +195,13 @@ Changes in the new guide that affect us:
 - From about 22:40 IST: Lead and Examiner paused on the Claude 5-hour limit (resets 02:20 IST). They continue by themselves.
 - No human message sent for this stop so far.
 - 17 Dec 11:51:33 IST: the user approved ("yes") and the neutral resume.py message was sent to the Lead to restart the Breaker after the ChatGPT usage-limit stop. This is the third human message of run 7; disclose it in FACTORY.md with the 09:25 and 21:41 ones.
+
+## Run 7 finished (17 Dec 2026)
+- 11:55 IST: Breaker ACCEPT on stage 4 revision a255e00 (all import routes, 21,626 requests in deadline, plan loss 60.5-73.8% below the starting policy on the four profiles).
+- 12:20 IST: Lead posted FINAL REPORT. Main HEAD be0338a in exposure-factory. Stage revisions: 1 c7b1a6f (85 tests), 2 31c85fb (139), 3 60f49f9 (159), 4 a255e00 (189). Lead ran each stage's isolated check ("claimed stage: N").
+- Wall clock: first message 15 Dec 18:59 IST, last merge 17 Dec 12:19 IST (about 41 h with pauses).
+- Human messages to disclose in FACTORY.md: dispatch, plus resume.py at 16 Dec 09:25, 16 Dec 21:41 and 17 Dec 11:51.
+- Analyst never replied in any stage (Lead says so in the report).
+- Recorder stopped at 12:22: recordings/run7-2026-12-15_000..031.mkv (42 files, 630 MB). Note the 09:38 Home-page gap on 16 Dec.
+- Room log archived: runs/run7/room.json (5,496 messages, 15 Dec 12:54Z to 17 Dec 06:50Z). No personal emails in it.
+- Next: independent verification (fresh clone, isolated check per stage, plan loss), then submission materials. Open: Builder commits carry a Claude Co-Authored-By trailer; ask the user before rewriting history.
