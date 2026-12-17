@@ -206,3 +206,13 @@ Changes in the new guide that affect us:
 - Room log archived: runs/run7/room.json (5,496 messages, 15 Dec 12:54Z to 17 Dec 06:50Z). No personal emails in it.
 - Next: independent verification (fresh clone, isolated check per stage, plan loss), then submission materials. Open: Builder commits carry a Claude Co-Authored-By trailer; ask the user before rewriting history.
 - 17 Dec 12:35 IST: independent check on a fresh local clone of be0338a, isolated mode. Stage 1: 8/8, stage 2: 12/12, stage 3: 6/6 (each fails only the next stage's sample, as expected). Stage 4: "claimed stage: 4", all four sample sets pass (8, 12, 6, 6).
+
+## Run 7 submission package (17 Dec 2026, ready except the video)
+- room.json: Band Desktop Room actions > Download > Full transcript, saved unchanged (scope full, 5,504 messages; also runs/run7/band-full-transcript.json). Git blob identical to the download.
+- usage.json: harness usage with --home D:\Claude\config and ~/.codex, all non-run-7 sessions excluded (Claude 62bafc6d, f76e8852, f8ad740c; Codex 01a27a2f). Analyst (OpenCode) figures from ~/.local/share/opencode/opencode.db, reported in FACTORY.md.
+- exposure-factory commit 2ad26f7 (author: GitHub noreply address, not the personal email) adds README.md, FACTORY.md, mandates/, factory/ (create_agents, dispatch_run, check wrappers, claude-seat and opencode-seat sources), room.json, usage.json. Pushed to the PRIVATE GitHub repo.
+- Fresh clone from GitHub: harness check ok; isolated runs claim stages 1-4.
+- harness check on Windows needs PYTHONUTF8=1 (it reads room.json without an encoding).
+- Rules found: history must not be rewritten, so the Builder's Co-Authored-By trailers stay. The 3 restart messages count against Autonomy.
+- submission/Exposure-Factory.pdf (8 slides, from submission/slides.html) and submission/submission-form.md (title, descriptions, tools).
+- Still to do: video (after deciding on run 8); make the repo public and submit, only with the user's approval; find the event's submission channel.

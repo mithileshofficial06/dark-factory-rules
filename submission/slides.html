@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exposure Factory</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&display=block" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --paper:#f3efe6; --ink:#16181a; --mute:#5d6166; --rule:#c9c2b4; --signal:#c8401e; --ok:#2f6b3a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: 'IBM Plex Sans', sans-serif; }
+  .slide { width:1280px; height:720px; padding:56px 72px 48px; position:relative; overflow:hidden; page-break-after:always; background:var(--paper); }
+  .slide:last-child { page-break-after:auto; }
+  .tag { font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); border-bottom:1px solid var(--rule); padding-bottom:10px; margin-bottom:28px; display:flex; justify-content:space-between; }
+  h1 { font-family:'IBM Plex Sans Condensed', sans-serif; font-weight:700; font-size:64px; line-height:1.02; letter-spacing:-.01em; }
+  h2 { font-family:'IBM Plex Sans Condensed', sans-serif; font-weight:600; font-size:40px; line-height:1.1; margin-bottom:24px; max-width:1000px; }
+  p, li { font-size:21px; line-height:1.45; }
+  .mono { font-family:'IBM Plex Mono', monospace; }
+  .mute { color:var(--mute); }
+  .sig { color:var(--signal); }
+  table { border-collapse:collapse; width:100%; font-size:19px; }
+  th { text-align:left; font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); font-weight:400; border-bottom:2px solid var(--ink); padding:8px 12px 8px 0; }
+  td { border-bottom:1px solid var(--rule); padding:11px 12px 11px 0; vertical-align:top; }
+  td.n, th.n { text-align:right; font-family:'IBM Plex Mono', monospace; }
+  .foot { position:absolute; left:72px; right:72px; bottom:28px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--mute); display:flex; justify-content:space-between; }
+  .big { font-family:'IBM Plex Sans Condensed', sans-serif; font-weight:700; font-size:120px; line-height:.9; }
+  .big + p { margin-top:18px; }
+  .cols { display:grid; grid-template-columns: 1fr 1fr; gap:56px; }
+  .stamp { display:inline-block; border:2px solid var(--ok); color:var(--ok); font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:15px; padding:4px 10px; letter-spacing:.08em; }
+  .stamp.red { border-color:var(--signal); color:var(--signal); }
+  ol.steps { list-style:none; counter-reset:s; }
+  ol.steps li { counter-increment:s; padding:10px 0 10px 56px; position:relative; border-bottom:1px solid var(--rule); font-size:20px; }
+  ol.steps li::before { content:counter(s, decimal-leading-zero); position:absolute; left:0; top:10px; font-family:'IBM Plex Mono', monospace; color:var(--signal); font-weight:600; }
+  .log { font-family:'IBM Plex Mono', monospace; font-size:16px; line-height:1.5; }
+  .log div { display:grid; grid-template-columns:110px 120px 1fr; border-bottom:1px solid var(--rule); padding:7px 0; }
+  .log .t { color:var(--mute); }
+  .log .who { font-weight:600; }
+  ul.plain { list-style:none; }
+  ul.plain li { padding:8px 0 8px 22px; position:relative; }
+  ul.plain li::before { content:''; position:absolute; left:0; top:20px; width:10px; height:2px; background:var(--signal); }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="tag"><span>Starfield x BAND: Dark Factory, track exposure</span><span>Mithilesh K S, solo</span></div>
+  <div style="margin-top:70px">
+    <h1>Exposure Factory</h1>
+    <p style="font-size:28px; margin-top:22px; max-width:900px">Five coding agents in one Band room turned one written job into four reviewed stages of a working service. Nobody wrote any of the code by hand.</p>
+  </div>
+  <div style="position:absolute; left:72px; bottom:90px; display:flex; gap:64px">
+    <div><div class="big">4/4</div><p class="mute">stages closed</p></div>
+    <div><div class="big">189</div><p class="mute">exam tests by stage 4</p></div>
+    <div><div class="big">14</div><p class="mute">repair rounds the reviewers forced</p></div>
+  </div>
+  <div class="foot"><span>github.com/mithileshofficial06/exposure-factory</span><span>01</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="tag"><span>The result</span><span>Run 7, 15 to 17 Dec 2026</span></div>
+  <h2>Every stage folder builds on its own and claims its stage in the judges' isolated mode.</h2>
+  <table>
+    <tr><th>Stage</th><th>Final revision</th><th class="n">Exam tests</th><th class="n">Repair rounds</th><th class="n">Plan loss below the starting policy</th><th>Isolated check</th></tr>
+    <tr><td>1</td><td class="mono">c7b1a6f</td><td class="n">85</td><td class="n">3</td><td class="n">46-52%</td><td><span class="stamp">STAGE 1</span></td></tr>
+    <tr><td>2</td><td class="mono">31c85fb</td><td class="n">139</td><td class="n">2</td><td class="n">60.1%</td><td><span class="stamp">STAGE 2</span></td></tr>
+    <tr><td>3</td><td class="mono">60f49f9</td><td class="n">159</td><td class="n">4</td><td class="n">65.5-78.3%</td><td><span class="stamp">STAGE 3</span></td></tr>
+    <tr><td>4</td><td class="mono">a255e00</td><td class="n">189</td><td class="n">5</td><td class="n">60.5-73.8%</td><td><span class="stamp">STAGE 4</span></td></tr>
+  </table>
+  <p class="mute" style="margin-top:22px; font-size:17px">Plan loss is the Breaker's own rerun of each stage's quality simulator, compared with the starting policy the spec describes. The ranges cover the simulator's profiles. We also checked the isolated results ourselves on a fresh clone from GitHub.</p>
+  <div class="foot"><span>Exposure Factory</span><span>02</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="tag"><span>The factory</span><span>Three harnesses, three model families</span></div>
+  <h2>One seat plans, one builds, and two judge independently.</h2>
+  <svg width="1136" height="430" viewBox="0 0 1136 430" font-family="IBM Plex Sans, sans-serif">
+    <g stroke="#16181a" stroke-width="1.5" fill="none">
+      <line x1="568" y1="120" x2="160" y2="250"/><line x1="568" y1="120" x2="430" y2="250"/>
+      <line x1="568" y1="120" x2="706" y2="250"/><line x1="568" y1="120" x2="976" y2="250"/>
+    </g>
+    <g>
+      <rect x="418" y="20" width="300" height="100" fill="#16181a"/>
+      <text x="438" y="58" fill="#f3efe6" font-size="26" font-weight="600">Lead</text>
+      <text x="438" y="86" fill="#c9c2b4" font-size="15" font-family="IBM Plex Mono, monospace">Claude Code, claude-sonnet-5-5</text>
+      <text x="438" y="108" fill="#c9c2b4" font-size="15">plans, hands off, closes stages</text>
+    </g>
+    <g font-size="15">
+      <rect x="40" y="250" width="240" height="150" fill="#f3efe6" stroke="#16181a" stroke-width="1.5"/>
+      <text x="58" y="284" font-size="23" font-weight="600">Builder</text>
+      <text x="58" y="310" font-family="IBM Plex Mono, monospace" fill="#5d6166">Claude Code, sonnet-5-5</text>
+      <text x="58" y="340">the only seat that writes</text><text x="58" y="362">product code</text>
+
+      <rect x="310" y="250" width="240" height="150" fill="#f3efe6" stroke="#16181a" stroke-width="1.5"/>
+      <text x="328" y="284" font-size="23" font-weight="600">Examiner</text>
+      <text x="328" y="310" font-family="IBM Plex Mono, monospace" fill="#5d6166">Claude Code, sonnet-5-5</text>
+      <text x="328" y="340">sealed exam from the spec,</text><text x="328" y="362">written before any code</text>
+
+      <rect x="586" y="250" width="240" height="150" fill="#f3efe6" stroke="#c8401e" stroke-width="2.5"/>
+      <text x="604" y="284" font-size="23" font-weight="600">Breaker</text>
+      <text x="604" y="310" font-family="IBM Plex Mono, monospace" fill="#5d6166">Codex, gpt-6.2-sol</text>
+      <text x="604" y="340">attacks the product, plants</text><text x="604" y="362">bugs to measure the exam</text>
+
+      <rect x="856" y="250" width="240" height="150" fill="#f3efe6" stroke="#16181a" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="874" y="284" font-size="23" font-weight="600">Analyst</text>
+      <text x="874" y="310" font-family="IBM Plex Mono, monospace" fill="#5d6166">OpenCode, DeepSeek V4.1</text>
+      <text x="874" y="340">checks the requirement list</text><text x="874" y="362">(open weights, free tier)</text>
+    </g>
+  </svg>
+  <div class="foot"><span>Mandates are generic: to point the factory at another problem, change only the job message</span><span>03</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="tag"><span>How work moves</span><span>The same steps at every stage</span></div>
+  <div class="cols">
+    <ol class="steps">
+      <li>The Lead turns the spec into a numbered requirement list, each entry quoting its sentence.</li>
+      <li>The Examiner writes a sealed exam, while the Builder builds at the same time.</li>
+      <li>Each revision goes to both reviewers at once. Timed checks take turns.</li>
+      <li>The Lead merges both verdicts into one repair list.</li>
+      <li>The stage closes only when both reviewers accept the same revision and the isolated check passes.</li>
+    </ol>
+    <div>
+      <p style="margin-bottom:18px"><b>What keeps it honest</b></p>
+      <ul class="plain">
+        <li>The Builder never sees the exam, only what failed.</li>
+        <li>Reviewers reject only by quoting a sentence of the spec.</li>
+        <li>After two rounds, only a wrong result, lost data, a security hole or a missed limit keeps a stage open.</li>
+        <li>A closed stage folder is never touched again.</li>
+        <li>Every seat commits under its own name, so the git history shows who did what.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Exposure Factory</span><span>04</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="tag"><span>A bad result it caught</span><span>Stage 4, 16 Dec, from the room log and git history</span></div>
+  <h2>The supplied checks passed. The Breaker still found that history was being lost, and it took four rounds to fix it.</h2>
+  <div class="log">
+    <div><span class="t">20:40</span><span class="who">Breaker</span><span>writes its own probes; imports a stage-1 export, then sends a late scan</span></div>
+    <div><span class="t">21:04</span><span class="who sig">Breaker</span><span>REJECT: the rebuilt history lost an exposure's opening and fix-by days</span></div>
+    <div><span class="t">21:06</span><span class="who">Examiner</span><span>adds the case to the sealed exam (be52223)</span></div>
+    <div><span class="t">21:10</span><span class="who">Builder</span><span>fix with tests (ba87366)</span></div>
+    <div><span class="t">21:15</span><span class="who sig">Breaker</span><span>same loss through a stage-3 service: fixed in 2e2a9b7</span></div>
+    <div><span class="t">21:43</span><span class="who sig">Breaker</span><span>exposures closed before the export: fixed in c37f020</span></div>
+    <div><span class="t">22:08</span><span class="who sig">Breaker</span><span>closed and reopened on the same day: fixed in a255e00</span></div>
+    <div><span class="t">11:55</span><span class="who" style="color:var(--ok)">Breaker</span><span>ACCEPT a255e00: all five import routes pass</span></div>
+  </div>
+  <div class="foot"><span>Each stage, the Breaker planted 3 bugs to test the exam, and the exam caught 3 of 3 at all four stages</span><span>05</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="tag"><span>What it cost</span><span>Measured, not estimated</span></div>
+  <div class="cols">
+    <div>
+      <div class="big">$96.68</div>
+      <p class="mute" style="margin-top:10px">at API list prices (from the kit's usage.py). The seats actually ran on a Claude subscription and ChatGPT Plus.</p>
+      <div class="big" style="margin-top:40px">41.5 h</div>
+      <p class="mute" style="margin-top:10px">from the job to the final report. About 20 h of it was paused for usage limits and stopped reviewers.</p>
+    </div>
+    <table style="align-self:start">
+      <tr><th>Seats</th><th class="n">Output tokens</th><th class="n">List price</th></tr>
+      <tr><td>Lead, Builder, Examiner<br><span class="mono mute" style="font-size:14px">claude-sonnet-5-5</span></td><td class="n">1,104,674</td><td class="n">$72.95</td></tr>
+      <tr><td>Breaker<br><span class="mono mute" style="font-size:14px">gpt-6.2-sol</span></td><td class="n">203,324</td><td class="n">$23.73</td></tr>
+      <tr><td>Analyst<br><span class="mono mute" style="font-size:14px">deepseek-v4.1-flash-free</span></td><td class="n">4,275</td><td class="n">$0</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Commits by seat: breaker 37, builder 36, lead 20, examiner 19</span><span>06</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="tag"><span>The honest record</span><span>Everything is in FACTORY.md, section 10</span></div>
+  <h2>We sent one job, and three times we had to send a restart message.</h2>
+  <div class="cols">
+    <div>
+      <p>Twice OpenAI's cyber filter ended the Breaker's turn, and once its ChatGPT usage limit did. The Lead waited for the verdict, but nothing restarted the Breaker. Each time we sent the same neutral message, word for word, without any hint or change to the job.</p>
+      <p style="margin-top:18px">The Analyst ran four sessions but never posted to the room, so the requirement lists were checked only by the two reviewers.</p>
+    </div>
+    <div>
+      <p style="margin-bottom:12px"><b>What we would change</b></p>
+      <ul class="plain">
+        <li>Give the Lead a time limit for a silent reviewer, so it resends the handoff itself.</li>
+        <li>Test that the Analyst can post to the room before the run starts.</li>
+        <li>Phrase the Breaker's work as product checks, so the cyber filter does not stop it.</li>
+        <li>Leave more room under the 1 s limit on a busy host.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Exposure Factory</span><span>07</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="tag"><span>Use it yourself</span><span>Everything is in the repository</span></div>
+  <h2>Another team can set this factory up from the repository and point it at a different problem.</h2>
+  <table>
+    <tr><td class="mono" style="width:320px">mandates/</td><td>five generic seat rules, each naming its harness, model and effort</td></tr>
+    <tr><td class="mono">factory/create_agents.py</td><td>creates the seats in Band, with their permissions limited</td></tr>
+    <tr><td class="mono">factory/dispatch_run.py</td><td>prints the single job message for any track</td></tr>
+    <tr><td class="mono">factory/claude-seat, opencode-seat</td><td>start each harness without the owner's personal settings, and wait out usage limits</td></tr>
+    <tr><td class="mono">FACTORY.md</td><td>setup steps, design choices and their costs, measured time and tokens, failures</td></tr>
+    <tr><td class="mono">room.json, exam/, breaker/</td><td>the whole room log, the sealed exam and every verdict</td></tr>
+  </table>
+  <div class="foot"><span>github.com/mithileshofficial06/exposure-factory</span><span>08</span></div>
+</section>
+
+</body>
+</html>
