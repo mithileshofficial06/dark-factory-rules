@@ -234,3 +234,9 @@ Setup done:
 - Test seats Timer Test and Analyst Test stopped (setup test room 3d84be29 only).
 Before starting (manual): Claude is on PRO and was 43% used at 16:11 (resets 16:40); start with a fresh 5-hour window and the ChatGPT limit fresh; keep one Claude login all run; Band maximised on the run-8 room.
 Start procedure: bash tools/prerun_check.sh "D:\Projects\2-In-Progress\exposure-factory-run8" exposure-factory; look at recordings/precheck.png; bash tools/record_band.sh run8-<date> (background); python tools/dispatch_run.py "D:\Projects\2-In-Progress\exposure-factory-run8" --track exposure --send 10e61d0b-debd-48a4-b3e9-fc5f4f49389d 831d41b3-353c-41e2-9acc-4cb26f00cda6; bash tools/watch_run.sh 10e61d0b-debd-48a4-b3e9-fc5f4f49389d exposure-factory-run8 (background).
+
+## Run 8 STARTED (17 Dec 2026, 18:39:15 IST)
+- Pre-run check all PASS at 18:37; precheck frame shows the run-8 room.
+- Recording: recordings/run8-2026-12-17_*.mkv. Watcher: tools/watch_run.sh on room 10e61d0b.
+- Dispatch sent 18:39:15 (the only human message). Lead turn started.
+- Human actions log (disclose in FACTORY.md): Claude account switches, with times, go here.
