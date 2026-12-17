@@ -194,3 +194,4 @@ Changes in the new guide that affect us:
 - 22:49 IST: the Breaker's turn ended on the ChatGPT usage limit (resets 01:32 IST).
 - From about 22:40 IST: Lead and Examiner paused on the Claude 5-hour limit (resets 02:20 IST). They continue by themselves.
 - No human message sent for this stop so far.
+- 17 Dec 11:51:33 IST: the user approved ("yes") and the neutral resume.py message was sent to the Lead to restart the Breaker after the ChatGPT usage-limit stop. This is the third human message of run 7; disclose it in FACTORY.md with the 09:25 and 21:41 ones.
