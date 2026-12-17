@@ -205,3 +205,4 @@ Changes in the new guide that affect us:
 - Recorder stopped at 12:22: recordings/run7-2026-12-15_000..031.mkv (42 files, 630 MB). Note the 09:38 Home-page gap on 16 Dec.
 - Room log archived: runs/run7/room.json (5,496 messages, 15 Dec 12:54Z to 17 Dec 06:50Z). No personal emails in it.
 - Next: independent verification (fresh clone, isolated check per stage, plan loss), then submission materials. Open: Builder commits carry a Claude Co-Authored-By trailer; ask the user before rewriting history.
+- 17 Dec 12:35 IST: independent check on a fresh local clone of be0338a, isolated mode. Stage 1: 8/8, stage 2: 12/12, stage 3: 6/6 (each fails only the next stage's sample, as expected). Stage 4: "claimed stage: 4", all four sample sets pass (8, 12, 6, 6).
