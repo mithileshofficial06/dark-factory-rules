@@ -216,3 +216,21 @@ Changes in the new guide that affect us:
 - Rules found: history must not be rewritten, so the Builder's Co-Authored-By trailers stay. The 3 restart messages count against Autonomy.
 - submission/Exposure-Factory.pdf (8 slides, from submission/slides.html) and submission/submission-form.md (title, descriptions, tools).
 - Still to do: video (after deciding on run 8); make the repo public and submit, only with the user's approval; find the event's submission channel.
+
+## Run 8 prepared (17 Dec 2026, 16:20 IST). NOT started.
+Fixes made (all mandates still pass harness check's genericity test):
+- Lead: 30-minute background timer whenever it waits on a seat; resend on silence, keep resending; improvement pass at every stage incl. the last; final report lists resends and each stage's open/close times. TESTED: a test Claude seat with this rule ended its turn and was woken by its own timer 3 min later with no message.
+- Analyst: must post with the room's send command (run 7: it wrote findings as its final answer, which OpenCode seats never deliver). TESTED: test Analyst posted correct findings to the room.
+- Breaker: reworded as acceptance testing (no "break/attack/inject/wrong user"), and runs each full-load test or long simulation once per revision. Untested against the cyber filter (it cannot be triggered on demand); fallback is moving the seat to Claude Code.
+- Builder: slowest result under 70% of every time limit; recompute quality after any speed change.
+- Examiner: never loosen a limit; time from a container beside the product.
+- claude-seat: includeCoAuthoredBy false + empty attribution. TESTED: a commit made through claude-seat has no trailer.
+- Watcher: exit 8 SEAT_SILENT (40 min) via tools/seat_silence.py; workspace folder as 2nd argument.
+- tools/prerun_check.sh: all checks pass now except the manual ones.
+Setup done:
+- Result repo D:\Projects\2-In-Progress\exposure-factory-run8 (git init, empty, branch main).
+- The five run-7 seats reused (new room = new conversation); their spawn folder now the run-8 repo (confirmed by Lead and Breaker in the test room).
+- Run 8 room 10e61d0b-debd-48a4-b3e9-fc5f4f49389d with Lead, Builder, Examiner, Breaker, Analyst (no messages). Lead id 831d41b3-353c-41e2-9acc-4cb26f00cda6.
+- Test seats Timer Test and Analyst Test stopped (setup test room 3d84be29 only).
+Before starting (manual): Claude is on PRO and was 43% used at 16:11 (resets 16:40); start with a fresh 5-hour window and the ChatGPT limit fresh; keep one Claude login all run; Band maximised on the run-8 room.
+Start procedure: bash tools/prerun_check.sh "D:\Projects\2-In-Progress\exposure-factory-run8" exposure-factory; look at recordings/precheck.png; bash tools/record_band.sh run8-<date> (background); python tools/dispatch_run.py "D:\Projects\2-In-Progress\exposure-factory-run8" --track exposure --send 10e61d0b-debd-48a4-b3e9-fc5f4f49389d 831d41b3-353c-41e2-9acc-4cb26f00cda6; bash tools/watch_run.sh 10e61d0b-debd-48a4-b3e9-fc5f4f49389d exposure-factory-run8 (background).

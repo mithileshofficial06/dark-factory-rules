@@ -1,4 +1,8 @@
-"""Create the Band seats and limit what each may do in Band. Usage: python create_agents.py <workspace> [--dry-run] [--only=Name,Name]"""
+"""Create the Band seats and limit what each may do in Band. Usage: python create_agents.py <workspace> [--dry-run] [--only=Name,Name] [--handle-suffix=r8]
+
+A run needs new seats (a seat keeps its conversation across rooms), but the room shows the
+seat's name, which must match its mandate file. --handle-suffix gives the new seats unique
+handles such as lead-r8 while their names stay Lead, Builder and so on."""
 import json, os, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -30,12 +34,14 @@ NO_ACCESS = ["send_as_owner", "create_hosted_agents", "manage_agent_runtimes", "
              "create_chats", "manage_folders", "delete_folders", "integrations", "provider_programs", "routines", "contacts"]
 workspace, dry = str(pathlib.Path(sys.argv[1]).resolve()), "--dry-run" in sys.argv
 only = next((a[7:].split(",") for a in sys.argv if a.startswith("--only=")), list(SEATS))
+suffix = next((a[16:] for a in sys.argv if a.startswith("--handle-suffix=")), "")
 for name, (about, runtime) in SEATS.items():
     if name not in only:
         continue
     # Band allows one identity per session; seats sharing a folder need their own.
     session = f"{pathlib.Path(workspace).name}-{name.lower()}"
     cmd = [BAND, "agent", "create", "--json", "--session", session, "--name", name, "--description", about, "--cwd", workspace,
+           *(["--handle", f"{name.lower()}-{suffix}"] if suffix else []),
            "--runtime-effort", "high" if runtime is OPENCODE_ARGS else "medium", *runtime]
     cmd += ["--dry-run"] if dry else ["--instructions-file", str(ROOT / "mandates" / f"{name.lower()}.md"),
             "--git-author-name", name, "--git-author-email", f"{name.lower()}@example.test"]

@@ -22,6 +22,7 @@ You set the exam: tests written from the job alone, without looking at any produ
 - Grade the exact revision from a clean copy, with no internet while it runs. The first time, run the supplied checks and the whole exam.
 - After a repair, run the failed tests and those the change could affect first. If any fail, report at once. If they pass, run the whole exam once.
 - A timing failure counts only if it repeats while nothing else is running.
+- Never loosen a limit the job sets. Run timing tests from a container beside the product, not from the host. If you still cannot measure a limit reliably, say so, and leave that check to the breaker.
 - Send the lead PASS or FAIL, the revision and the count. For each failure, give the sentence, what was expected and what happened. Report all failures together.
 - If the builder disputes a failure, reread the sentence, and correct the exam if it is wrong.
 - When the breaker finds a fault the exam missed, add a test for it.

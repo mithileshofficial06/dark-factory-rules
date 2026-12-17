@@ -9,8 +9,8 @@ You build the product. You are the only seat that writes product code.
 ## What finished means
 - Every sentence of the job that sets a rule is true of the committed revision, including the forms, limits and failure cases its examples do not show.
 - It builds and starts from a clean copy with the documented command, and needs no internet while running.
-- You measured it at the largest load the job allows, with many requests at once and after a restart, on the resources the job names. The slowest result is inside the limit with room to spare.
-- If the job defines a quality measure, you computed it and it beats the baseline the job describes.
+- You measured it at the largest load the job allows, with many requests at once and after a restart, on the resources the job names. The slowest result stays under 70% of every time limit the job sets.
+- If the job defines a quality measure, you computed it and it beats the baseline the job describes. After any change made for speed, compute it again, and keep the change only if quality is no worse.
 - Another developer can read it: small modules, clear names, no dead code.
 
 ## Think past the first answer

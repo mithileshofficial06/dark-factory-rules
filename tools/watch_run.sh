@@ -1,9 +1,11 @@
 #!/bin/bash
-# usage: watch_run.sh <room>
+# usage: watch_run.sh <room> [workspace folder name, default exposure-factory]
 # Exits: 0 FINAL REPORT, 4 room error, 5 a Claude seat turn failed, 6 the Analyst turn failed,
-#        3 room quiet for 20 minutes, 7 DNS down for 5 minutes.
-B="$LOCALAPPDATA/Band/band.exe"; R="$1"
-CL="/d/Claude/config/projects/D--Projects-2-In-Progress-exposure-factory"
+#        3 room quiet for 20 minutes, 7 DNS down for 5 minutes,
+#        8 a seat handed work has done nothing for 40 minutes (the Lead's timer should resend at 30).
+B="$LOCALAPPDATA/Band/band.exe"; R="$1"; WS="${2:-exposure-factory}"
+CL="/d/Claude/config/projects/D--Projects-2-In-Progress-$WS"
+PY="$(dirname "$0")/../.venv/Scripts/python.exe"; n=0
 OC="$HOME/.local/share/opencode/log/opencode.log"
 start=$(date +%s); mark=$(mktemp); touch "$mark"
 oc0=$(grep -c 'level=ERROR.*message=process' "$OC" 2>/dev/null || echo 0)
@@ -25,5 +27,9 @@ while true; do
   # A seat whose session log is still being written (working, or waiting out a usage limit) is not stalled.
   [ -n "$(find "$CL" -name "*.jsonl" -mmin -3 2>/dev/null | head -1)" ] && quiet=0
   if [ $quiet -ge 20 ]; then echo "QUIET_20MIN $(date +%H:%M) last=$cur"; exit 3; fi
+  n=$((n+1)); if [ $((n % 5)) -eq 0 ]; then
+    silent=$("$PY" "$(dirname "$0")/seat_silence.py" "$R" 40 2>/dev/null)
+    if [ -n "$silent" ]; then echo "SEAT_SILENT $(date +%H:%M) $silent"; exit 8; fi
+  fi
   for i in $(seq 1 12); do sleep 5; done
 done
