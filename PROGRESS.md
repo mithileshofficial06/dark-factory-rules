@@ -270,3 +270,4 @@ Start procedure: bash tools/prerun_check.sh "D:\Projects\2-In-Progress\exposure-
 - Result repo pushed: f957645 "README: name both team members" on top of 2ad26f7 (seat history unchanged). Still PRIVATE.
 - The video (247.5 MB) is not in git: GitHub rejects files over 100 MB. Share it through the submission channel.
 - Nixon-CSE invited as a collaborator (write) on exposure-factory and dark-factory-rules.
+- 20 Dec ~22:10 IST: exposure-factory made PUBLIC at the user's request, after a full-history scan (114 commits: no credentials, no personal email). Anonymous access verified (HTTP 200).

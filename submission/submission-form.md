@@ -31,6 +31,6 @@ The run took 41.5 hours, about 20 of them paused, and cost $96.68 at API list pr
 - Go (seat wrappers)
 
 ## Links and files
-- Repository: https://github.com/mithileshofficial06/exposure-factory (private until you approve making it public)
+- Repository: https://github.com/mithileshofficial06/exposure-factory (public)
 - Presentation: submission/Exposure-Factory.pdf
 - Video: submission/video/out/exposure-factory-demo.mp4 (4:01, 247.5 MB, 1080p60 MP4; shows the Band room, handoffs and the result)

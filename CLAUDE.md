@@ -28,7 +28,7 @@ Team: Mithilesh K S and Nixon Immanuel Motha (GitHub Nixon-CSE, collaborator on 
 - `submission/video/` the demo video as code: script.json -> tts.py -> timeline.py -> index.html/core.js/scenes.js -> render.py (GPU Chromium, Intel QSV encode; NVENC needs a newer NVIDIA driver) + audio.py -> finish.py -> out/exposure-factory-demo.mp4
 - `practice/toy-result/` rehearsal repo for the kit's toy task
 - `check-setup.ps1` verifies the installation
-- Result repos: `../exposure-factory` (run 7, the submission; PRIVATE GitHub repo until the user approves making it public) and `../exposure-factory-run8` (cancelled run-8 attempt, locked folder; do not reuse). Run 8 was dropped on 20 Dec (not enough time before the deadline).
+- Result repos: `../exposure-factory` (run 7, the submission; PUBLIC on GitHub since 20 Dec) and `../exposure-factory-run8` (cancelled run-8 attempt, locked folder; do not reuse). Run 8 was dropped on 20 Dec (not enough time before the deadline).
 
 ## Commands
 - Check setup: `powershell -ExecutionPolicy Bypass -File check-setup.ps1`

@@ -65,7 +65,7 @@ Run 8 was dropped on 20 Dec: it needs 10+ hours even without stalls, and the Cha
 - The agents finished **all 4 stages**, and each stage passed the strict offline check.
 - The exam caught all 3 planted bugs at every stage; the reviewers found real bugs the supplied checks missed.
 - 189 exam tests, 112 commits (all by the seats), $96.68 at API list prices, 41 h 32 min (about 20 h paused).
-- Result repo: https://github.com/mithileshofficial06/exposure-factory (private until we submit).
+- Result repo: https://github.com/mithileshofficial06/exposure-factory (public since 20 Dec).
 
 **Weak points we disclose openly:**
 1. Three times a seat went quiet and a short neutral "resume" message was sent. FACTORY.md lists it word for word.
@@ -88,7 +88,7 @@ The video shows the real BAND room footage, a handoff between seats, a bug caugh
 | # | Task | Notes |
 |---|---|---|
 | 1 | **Watch the video once with sound** | Check the voice and music levels |
-| 2 | **Make the result repo public** | Required for judging; only when we are ready to submit |
+| 2 | **Make the result repo public** | Done 20 Dec |
 | 3 | **Submit** | Repo URL + slides + video through the event's submission channel, before Mon 21 Dec, 10:30 pm IST; keep the receipt |
 
 ## 6. Where things are
