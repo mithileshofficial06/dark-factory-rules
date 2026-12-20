@@ -271,3 +271,4 @@ Start procedure: bash tools/prerun_check.sh "D:\Projects\2-In-Progress\exposure-
 - The video (247.5 MB) is not in git: GitHub rejects files over 100 MB. Share it through the submission channel.
 - Nixon-CSE invited as a collaborator (write) on exposure-factory and dark-factory-rules.
 - 20 Dec ~22:10 IST: exposure-factory made PUBLIC at the user's request, after a full-history scan (114 commits: no credentials, no personal email). Anonymous access verified (HTTP 200).
+- 20 Dec ~23:40 IST: dark-factory-rules made PUBLIC at the user's request. Before that, 21 commits signed with a personal Gmail were re-signed to the GitHub noreply address (git filter-branch, contents unchanged, force-pushed; backup bundle in the session scratchpad). Both repos now public.
