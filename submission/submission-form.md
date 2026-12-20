@@ -2,6 +2,10 @@
 
 Ready to paste into the Starfield team page. The limits come from the general Starfield rules.
 
+## Team
+- Mithilesh K S
+- Nixon Immanuel Motha
+
 ## Project title (80 characters at most)
 Exposure Factory: five agents, one Band room, four reviewed stages
 
@@ -29,4 +33,4 @@ The run took 41.5 hours, about 20 of them paused, and cost $96.68 at API list pr
 ## Links and files
 - Repository: https://github.com/mithileshofficial06/exposure-factory (private until you approve making it public)
 - Presentation: submission/Exposure-Factory.pdf
-- Video: to be made later (up to 5 minutes, MP4 or WebM, up to 300 MB; it must show the room, a handoff and the result)
+- Video: submission/video/out/exposure-factory-demo.mp4 (4:01, 247.5 MB, 1080p60 MP4; shows the Band room, handoffs and the result)

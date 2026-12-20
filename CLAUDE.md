@@ -2,6 +2,7 @@
 
 A team of 3+ coding agents in BAND Desktop that plans, builds and checks an app with no human steering.
 Event: https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon
+Team: Mithilesh K S and Nixon Immanuel Motha (GitHub Nixon-CSE, collaborator on both repos).
 
 ## Dates (IST)
 - Task and all four specs released by 14 Dec (track `exposure`); official kick-off Mon 14 Dec, 10:30 pm
@@ -24,9 +25,10 @@ Event: https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon
 - `tools/prerun_check.sh <repo> <session prefix>` checks sleep, power, Docker, kit, disk, empty repo, seats, and saves a frame of the Band window to recordings/precheck.png
 - `tools/watch_run.sh <room> [workspace folder]` watches a run (exit 8 = a seat handed work has been silent 40 min, via `tools/seat_silence.py`); `tools/record_band.sh <name>` records only the Band window
 - `submission/` slides (HTML to PDF with Playwright) and form text; `runs/run7/` the Band room download
+- `submission/video/` the demo video as code: script.json -> tts.py -> timeline.py -> index.html/core.js/scenes.js -> render.py (GPU Chromium, Intel QSV encode; NVENC needs a newer NVIDIA driver) + audio.py -> finish.py -> out/exposure-factory-demo.mp4
 - `practice/toy-result/` rehearsal repo for the kit's toy task
 - `check-setup.ps1` verifies the installation
-- Result repos: `../exposure-factory` (run 7, complete, pushed to a PRIVATE GitHub repo, submission-ready except the video) and `../exposure-factory-run8` (empty, for run 8).
+- Result repos: `../exposure-factory` (run 7, the submission; PRIVATE GitHub repo until the user approves making it public) and `../exposure-factory-run8` (cancelled run-8 attempt, locked folder; do not reuse). Run 8 was dropped on 20 Dec (not enough time before the deadline).
 
 ## Commands
 - Check setup: `powershell -ExecutionPolicy Bypass -File check-setup.ps1`

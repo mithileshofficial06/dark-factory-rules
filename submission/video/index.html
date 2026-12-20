@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exposure Factory</title>
+<style>
+@font-face { font-family: Stencil; src: url(assets/fonts/stencil.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: Shoulders; src: url(assets/fonts/shoulders.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: Plex; src: url(assets/fonts/IBMPlexMono-Regular.ttf); font-weight: 400; }
+@font-face { font-family: Plex; src: url(assets/fonts/IBMPlexMono-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: Bahn; src: local("Bahnschrift"), url(assets/fonts/bahnschrift.ttf); font-weight: 300 700; font-stretch: 75% 100%; }
+
+:root {
+  --ink: #0A0908; --floor: #12100D; --steel: #1C1915; --steel2: #24201B; --line: #342E26;
+  --sodium: #FF9E1B; --sodium-rgb: 255,158,27; --hot: #FFC664;
+  --ember: #EC4A2F; --ember-rgb: 236,74,47;
+  --verd: #3FC7A0; --verd-rgb: 63,199,160;
+  --mercury: #9CCFE0; --mercury-rgb: 156,207,224;
+  --halide: #F3EEE2; --halide-rgb: 243,238,226;
+  --paper: #ECE5D5; --dim: #8F8676; --dim2: #5C554B;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: var(--paper);
+  font-family: Bahn, sans-serif; background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, #1B1712 0%, #0D0B09 55%, #080706 100%); }
+#grid { position: absolute; inset: 0; opacity: .5;
+  background-image:
+    linear-gradient(rgba(var(--sodium-rgb), .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--sodium-rgb), .045) 1px, transparent 1px);
+  background-size: 64px 64px; background-position: -1px -1px; }
+canvas.layer { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+#grain { mix-blend-mode: overlay; opacity: .075; }
+#vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 55%, rgba(0,0,0,.62) 100%); }
+
+.scene { position: absolute; inset: 0; display: none; }
+.abs { position: absolute; }
+.mono { font-family: Plex, monospace; }
+.label { font-family: Plex, monospace; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+.big { font-family: Shoulders; font-weight: 900; line-height: .9; text-transform: uppercase; letter-spacing: .005em; }
+.stencil { font-family: Stencil; font-weight: 800; line-height: .86; }
+.line { display: block; overflow: hidden; padding: .04em 0 .06em; }
+.ch { display: inline-block; will-change: transform, opacity; }
+.sod { color: var(--sodium); } .emb { color: var(--ember); } .ver { color: var(--verd); } .mer { color: var(--mercury); }
+
+/* chapter tag */
+.chap { position: absolute; left: 120px; top: 112px; display: flex; align-items: flex-end; gap: 20px; }
+.chap .n { font-family: Stencil; font-weight: 800; font-size: 92px; line-height: .8; color: var(--sodium);
+  text-shadow: 0 0 26px rgba(var(--sodium-rgb), .35); }
+.chap .t { font-family: Shoulders; font-weight: 800; font-size: 38px; letter-spacing: .16em; line-height: 1; padding-bottom: 4px; }
+.chap .rule { position: absolute; left: 0; top: 104px; height: 2px; width: 1680px; transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(var(--sodium-rgb), .7), rgba(var(--sodium-rgb), .08) 70%, transparent); }
+
+/* plates and nodes */
+.plate { position: absolute; background: linear-gradient(180deg, #1F1C17, #15120F); border: 1px solid var(--line); }
+.plate.rule-l { border-left: 6px solid var(--sodium); }
+.tick4 { position: absolute; width: 14px; height: 14px; border-color: var(--sodium); border-style: solid; }
+.stamp { position: absolute; font-family: Stencil; font-weight: 800; letter-spacing: .06em; padding: 6px 18px 2px;
+  border: 5px solid currentColor; line-height: 1; white-space: nowrap; transform-origin: 50% 50%;
+  background: rgba(10,9,8,.55); text-shadow: 0 0 18px currentColor; box-shadow: 0 0 22px rgba(0,0,0,.6), inset 0 0 18px rgba(0,0,0,.5); }
+
+/* split flap */
+.flaps { display: inline-flex; gap: 6px; }
+.flap { display: inline-block; position: relative; min-width: .64em; text-align: center; padding: .04em .06em 0;
+  background: linear-gradient(180deg, #22201C 0 50%, #1A1815 50% 100%); border: 1px solid #39332A; color: var(--paper); }
+.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(0,0,0,.75); }
+.flap.spin { color: var(--hot); }
+
+/* lamps */
+.lamp { position: absolute; top: 0; width: 0; height: 0; --wire: 40px; --cone: 900px; --rgb: var(--sodium-rgb); --c: var(--sodium); }
+.lamp .wire { position: absolute; left: -1px; top: 0; width: 2px; height: var(--wire); background: #2E2822; }
+.lamp .shade { position: absolute; left: -72px; top: var(--wire); width: 144px; height: 52px;
+  background: linear-gradient(180deg, #34302A, #1A1714); clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); }
+.lamp .lip { position: absolute; left: -72px; top: calc(var(--wire) + 50px); width: 144px; height: 4px; background: #0E0C0A; }
+.lamp .bulb { position: absolute; left: -36px; top: calc(var(--wire) + 42px); width: 72px; height: 22px; border-radius: 50%;
+  background: var(--c); box-shadow: 0 0 26px 8px var(--c), 0 0 90px 34px rgba(var(--rgb), .55); }
+.lamp .cone { position: absolute; left: -480px; top: calc(var(--wire) + 54px); width: 960px; height: var(--cone);
+  background: linear-gradient(180deg, rgba(var(--rgb), .28), rgba(var(--rgb), .08) 55%, rgba(var(--rgb), 0) 92%);
+  clip-path: polygon(46.5% 0, 53.5% 0, 100% 100%, 0 100%); mix-blend-mode: screen; filter: blur(5px); }
+.lamp .pool { position: absolute; left: -460px; top: calc(var(--wire) + var(--cone) - 70px); width: 920px; height: 180px;
+  background: radial-gradient(ellipse at center, rgba(var(--rgb), .30), rgba(var(--rgb), 0) 68%); mix-blend-mode: screen; }
+
+/* monitor for footage */
+.monitor { position: absolute; background: #050404; overflow: hidden;
+  box-shadow: 0 40px 90px rgba(0,0,0,.7), 0 0 0 1px #3A342B, 0 0 0 10px #15120F, 0 0 0 11px #2D2821; }
+.monitor img { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.monitor .scan { position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,.0) 0 3px, rgba(0,0,0,.10) 3px 4px); }
+.spot { position: absolute; border: 3px solid var(--sodium); box-shadow: 0 0 0 4000px rgba(5,4,3,.58), 0 0 30px rgba(var(--sodium-rgb), .45); pointer-events: none; }
+.callout { position: absolute; font-family: Plex; font-weight: 600; font-size: 19px; letter-spacing: .08em; text-transform: uppercase;
+  color: #0A0908; background: var(--sodium); padding: 8px 14px 7px; white-space: nowrap; }
+.mlabel { position: absolute; font-family: Plex; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+.corner { position: absolute; width: 26px; height: 26px; border: 0 solid var(--sodium); }
+
+/* HUD */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud .brand { position: absolute; left: 48px; top: 34px; display: flex; gap: 14px; align-items: baseline; }
+#hud .brand .s { font-family: Stencil; font-weight: 800; font-size: 26px; letter-spacing: .08em; color: var(--paper); }
+#hud .brand .m { font-family: Plex; font-size: 13px; letter-spacing: .22em; color: var(--dim); }
+#hud .seats { position: absolute; right: 48px; top: 36px; display: flex; gap: 18px; font-family: Plex; font-size: 12px; letter-spacing: .18em; color: var(--dim); }
+#hud .seats span { display: flex; align-items: center; gap: 7px; }
+#hud .seats i { display: inline-block; width: 9px; height: 9px; background: var(--c); box-shadow: 0 0 10px var(--c); }
+#hud .chapter { position: absolute; left: 48px; bottom: 30px; font-family: Plex; font-size: 13px; letter-spacing: .22em; color: var(--dim); }
+#hud .prog { position: absolute; right: 48px; bottom: 34px; display: flex; gap: 6px; }
+#hud .prog b { display: block; width: 34px; height: 4px; background: #2C2721; }
+#hud .prog b.on { background: var(--sodium); box-shadow: 0 0 8px rgba(var(--sodium-rgb), .6); }
+#hud .cm { position: absolute; width: 18px; height: 18px; border: 0 solid rgba(var(--sodium-rgb), .55); }
+
+/* captions */
+#cap { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); max-width: 1480px; text-align: center;
+  font-family: Plex, monospace; font-size: 25px; line-height: 1.3; letter-spacing: .01em; white-space: nowrap; }
+#cap .w { color: var(--dim2); transition: none; }
+#cap .w.said { color: var(--paper); }
+#cap .w.now { color: var(--sodium); }
+#capbar { position: absolute; left: 50%; bottom: 46px; height: 2px; width: 0; transform: translateX(-50%); background: rgba(var(--sodium-rgb), .5); }
+
+/* transitions */
+#shutter { position: absolute; left: 0; top: 0; width: 1920px; height: 1120px; transform: translateY(-1130px); pointer-events: none; }
+#shutter .slat { height: 80px; border-bottom: 2px solid #0B0A08;
+  background: linear-gradient(180deg, #3A352E 0%, #26221D 30%, #1B1814 70%, #2E2A24 100%); }
+#shutter .hz { height: 40px; background: repeating-linear-gradient(-45deg, var(--sodium) 0 26px, #0B0A08 26px 52px); }
+#hazard { position: absolute; top: -400px; left: 0; width: 3000px; height: 1900px; transform: translateX(-3200px) rotate(0deg); pointer-events: none;
+  background: repeating-linear-gradient(-45deg, var(--sodium) 0 70px, #0B0A08 70px 140px); }
+#black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grid"></div>
+  <canvas id="dust" class="layer" width="1920" height="1080"></canvas>
+  <div id="scenes"></div>
+  <div id="hud"></div>
+  <div id="cap"></div><div id="capbar"></div>
+  <div id="shutter"></div>
+  <div id="hazard"></div>
+  <div id="vignette"></div>
+  <canvas id="grain" class="layer" width="960" height="540"></canvas>
+  <div id="black"></div>
+</div>
+<script src="timeline.js"></script>
+<script src="lapse.js"></script>
+<script src="core.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>

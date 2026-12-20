@@ -245,3 +245,28 @@ Start procedure: bash tools/prerun_check.sh "D:\Projects\2-In-Progress\exposure-
 - Seats stopped with `band stop --session exposure-factory-<seat>` (the Claude seats needed a second stop). Watcher and recorder stopped.
 - It had reached stage 1, repair round 1 (5 commits). Left as is in ../exposure-factory-run8 (the folder was locked, so it could not be renamed); recordings in recordings/run8-cancelled-1/; room 10e61d0b. Reuse NEITHER.
 - To restart: make a new empty repo (e.g. ../exposure-factory-run8b, git init -b main); `band runtime template set --spawn-cwd` it for all five seats; make a NEW room in the Band UI with the five seats; then follow the start procedure above with the new repo and room ids.
+
+## Decision 20 Dec 2026: submit run 7, no run 8
+- Deadline is 21 Dec 22:30 IST; run 8 (10+ h even without stalls, ChatGPT weekly limit resets only 21 Dec 19:13) cannot finish safely. Run 7 is the submission.
+
+## Demo video (20 Dec 2026) — submission/video/
+- Pipeline, all scripted and re-runnable (py -3.12, from submission/video/):
+  1. `tts.py` narration per scene from `script.json` (edge-tts, en-US-AndrewNeural, +6%), with word timings.
+  2. `timeline.py` lays out the 9 scenes from the clip lengths -> timeline.js / timeline.json (about 4:01).
+  3. `index.html` + `core.js` + `scenes.js`: the whole video as one deterministic HTML timeline (`window.__render(t)`); stills with `render.py stills <t>...`.
+  4. `render.py cues` exports the sound cues; `audio.py` synthesizes the score and effects, places the narration, ducks the music (13 dB) and normalises to -14 LUFS -> audio/mix.wav.
+  5. `render.py video --workers 6 --fps 60`: headless Chromium on the RTX (force_high_performance_gpu), frames piped to Intel Quick Sync (h264_qsv). NVENC is unusable: this ffmpeg 9 build needs NVIDIA driver 610+, installed is 591.97.
+  6. `finish.py` muxes and encodes out/exposure-factory-demo.mp4 and asserts <= 5 min and <= 300 MB.
+- Content: real run-7 Band frames (handoff Lead -> Builder; Examiner withdrawing its pass; Breaker REJECT with reproduction; ACCEPT + FINAL REPORT; the human resume message), a 330-frame time-lapse of the room, the stage-4 dashboard running in Docker on 45 days of the kit's simulated quarter, and every figure from FACTORY.md (cost $96.68, 41 h 32 min, ~20 h paused, 189 tests, 112 commits, 3 resume messages disclosed).
+- Theme: lights-out factory, sodium amber on warm black, stencil display type, split-flap counters, stamps, roller-shutter transitions. No purple, no rounded UI, no emoji.
+- Heavy inputs and outputs are gitignored (out/, assets/lapse, assets/band, assets/dash, audio renders).
+- DONE 20 Dec 21:35 IST: submission/video/out/exposure-factory-demo.mp4 — 4:01 (240.98 s), 247.6 MB, 1920x1080 60 fps H.264 8 Mbps + AAC 192k, -14 LUFS. Within the limits (<= 5 min, <= 300 MB, MP4). Full render 17 min (6 workers); Output+Bill re-rendered as patch_168.55_223.75 (receipt now prints header-first; dashboard third filter view is "plain") and spliced at shutter-closed frames.
+- render.py now serves files through Playwright request interception: Python's http.server dropped connections under 6 parallel browsers (fonts fell back to serif, one image failed). The page refuses to render if any font or image failed to load.
+- Not yet done: user review of the video; slides PDF unchanged; repo still PRIVATE; submission channel still to find.
+- 20 Dec: end card now reads TEAM · MITHILESH K S · NIXON IMMANUEL MOTHA (teammate, per the user); outro re-rendered as patch_223.75_240.99. Final file 4:01, 247.5 MB.
+
+## Documents updated and pushed (20 Dec 2026)
+- Team is Mithilesh K S and Nixon Immanuel Motha (GitHub Nixon-CSE). Updated: result repo README (team line; "only commits made by a person are the last ones"), slides.html + regenerated Exposure-Factory.pdf (8 pages), submission-form.md (Team section), TEAM-BRIEFING.md (run 7 submitted, package ready, remaining steps), video end card.
+- Result repo pushed: f957645 "README: name both team members" on top of 2ad26f7 (seat history unchanged). Still PRIVATE.
+- The video (247.5 MB) is not in git: GitHub rejects files over 100 MB. Share it through the submission channel.
+- Nixon-CSE invited as a collaborator (write) on exposure-factory and dark-factory-rules.

@@ -1,0 +1,11 @@
+# generated or large: rebuild with tts.py, timeline.py, render.py, audio.py, finish.py
+out/
+audio/*.wav
+audio/*.mp3
+audio/*.words.json
+assets/lapse/
+assets/band/
+assets/dash/
+__pycache__/
+# Windows system font (not redistributable); the page falls back to the installed Bahnschrift
+assets/fonts/bahnschrift.ttf
